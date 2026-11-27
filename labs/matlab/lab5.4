@@ -1,0 +1,43 @@
+
+clc;
+clear;
+close all;
+
+% Generate input signal
+N = 100;
+n = 0:N-1;
+x = sin(2*pi*0.1*n);
+
+% Calculate FFT
+X = fft(x);
+
+% Calculate power spectrum
+P = X .* conj(X);
+
+% Calculate autocorrelation using IFFT
+R = ifft(P);
+
+% Shift zero lag to the center
+R = fftshift(R);
+
+% Define lag values
+lags = -floor(N/2):ceil(N/2)-1;
+
+% Plot input signal
+figure;
+
+subplot(2,1,1);
+stem(n,x,'filled');
+title('Input Signal');
+xlabel('n');
+ylabel('x(n)');
+grid on;
+
+% Plot autocorrelation
+subplot(2,1,2);
+stem(lags,real(R),'filled');
+title('Autocorrelation using FFT');
+xlabel('Lag');
+ylabel('Rxx');
+grid on;
+
